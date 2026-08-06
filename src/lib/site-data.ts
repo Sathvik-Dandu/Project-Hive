@@ -1,19 +1,18 @@
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/services" },
-  { label: "Portfolio", to: "/portfolio" },
-  { label: "Research Papers", to: "/research-papers" },
-  { label: "Pricing", to: "/pricing" },
-  { label: "About", to: "/about" },
-  { label: "FAQ", to: "/faq" },
-  { label: "Contact", to: "/contact" },
+  { label: "About", to: "/", hash: "about" },
+  { label: "Services", to: "/", hash: "services" },
+  { label: "Portfolio", to: "/", hash: "portfolio" },
+  { label: "Pricing", to: "/", hash: "pricing" },
+  { label: "FAQ", to: "/", hash: "faq" },
+  { label: "Contact", to: "/", hash: "contact" },
 ] as const;
 
 export const STATS = [
-  { value: 500, suffix: "+", label: "Projects Delivered" },
-  { value: 150, suffix: "+", label: "Research Papers" },
-  { value: 300, suffix: "+", label: "Happy Students" },
-  { value: 98, suffix: "%", label: "Success Rate" },
+  { value: 25, suffix: "+", label: "Projects Delivered" },
+  { value: 25, suffix: "+", label: "Research Papers" },
+  { value: 100, suffix: "+", label: "Happy Students" },
+  { value: 100, suffix: "%", label: "Success Rate" },
 ];
 
 export const SERVICES = [
@@ -62,12 +61,11 @@ export const SERVICES = [
     icon: "BookOpen",
     description: "Everything required to successfully complete your academic project.",
     features: [
-      "Documentation",
       "Reports",
       "PPT Preparation",
       "Presentation Guidance",
       "Installation Support",
-      "Deployment",
+      "Deployment (if needed)",
       "Code Explanation",
       "GitHub Setup",
       "Demo Assistance",
@@ -108,7 +106,7 @@ export const WHY_US = [
   { title: "Clean Professional Work", icon: "Sparkles", text: "Readable, structured and well-commented codebases." },
   { title: "Affordable Pricing", icon: "Tag", text: "Student-friendly pricing with transparent quotes." },
   { title: "End-to-End Assistance", icon: "Handshake", text: "From idea validation to final submission day." },
-  { title: "Documentation Included", icon: "FileText", text: "Complete reports in your university format." },
+  { title: "Complete Project Support", icon: "FileText", text: "Complete reports in your university format." },
   { title: "Presentation Guidance", icon: "Presentation", text: "Polished PPTs plus delivery coaching." },
   { title: "Code Explanation", icon: "Code2", text: "Line-by-line walkthroughs until you own it." },
   { title: "Viva Training", icon: "MessagesSquare", text: "Mock viva sessions with likely question banks." },
@@ -124,7 +122,7 @@ export const WORKFLOW = [
   { step: "Development", text: "Modular builds with regular progress checkpoints." },
   { step: "Research Paper", text: "IEEE-style drafting alongside the implementation." },
   { step: "Testing", text: "Functional, edge-case and performance validation." },
-  { step: "Documentation", text: "Reports, diagrams and references in your format." },
+  { step: "Final Delivery", text: "Reports, diagrams and references in your format." },
   { step: "Presentation", text: "PPT design plus a rehearsal walkthrough." },
   { step: "Delivery", text: "Handover, setup support and viva preparation." },
 ];
@@ -252,7 +250,7 @@ export const TESTIMONIALS = [
   {
     name: "Sneha Nair",
     university: "Anna University",
-    text: "Documentation matched our exact college format. Zero corrections from my department.",
+    text: "Everything matched our exact college format. Zero corrections from my department.",
   },
   {
     name: "Karthik Iyer",
@@ -313,8 +311,7 @@ export const PROJECT_TYPES = [
   "Academic Project",
   "Research Paper",
   "Project + Research Paper",
-  "Documentation & Report",
   "Presentation / PPT",
-  "Deployment & Setup",
+  "Deployment & Setup (if needed)",
   "Other",
 ];

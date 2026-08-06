@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -31,14 +30,13 @@ export function Navbar() {
 
         <ul className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary [&.active]:text-primary"
-                activeOptions={{ exact: link.to === "/" }}
+            <li key={link.hash ?? link.label}>
+              <a
+                href={link.hash ? `${link.to}#${link.hash}` : link.to}
+                className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
               >
                 {link.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -46,7 +44,7 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <Button asChild variant="hero" className="hidden rounded-full sm:inline-flex">
-            <Link to="/quote">Start Your Project</Link>
+            <a href="/#contact">Start Your Project</a>
           </Button>
           <Button
             variant="ghost"
@@ -72,22 +70,21 @@ export function Navbar() {
           >
             <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
               {NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
+                <li key={link.hash ?? link.label}>
+                  <a
+                    href={link.hash ? `${link.to}#${link.hash}` : link.to}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary [&.active]:bg-primary/10 [&.active]:text-primary"
-                    activeOptions={{ exact: link.to === "/" }}
+                    className="block rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
               <li className="pt-2">
                 <Button asChild variant="hero" size="xl" className="w-full rounded-xl">
-                  <Link to="/quote" onClick={() => setOpen(false)}>
+                  <a href="/#contact" onClick={() => setOpen(false)}>
                     Start Your Project
-                  </Link>
+                  </a>
                 </Button>
               </li>
             </ul>

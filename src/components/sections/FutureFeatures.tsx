@@ -5,7 +5,10 @@ import { FUTURE_FEATURES } from "@/lib/site-data";
 
 export function FutureFeatures() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="future-features"
+      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <SectionHeading
         eyebrow="Coming soon"
         title="AI tools we're building for students"

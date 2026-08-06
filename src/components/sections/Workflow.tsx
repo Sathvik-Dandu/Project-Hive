@@ -4,7 +4,10 @@ import { WORKFLOW } from "@/lib/site-data";
 
 export function Workflow() {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="workflow"
+      className="mx-auto max-w-5xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <SectionHeading
         eyebrow="How it works"
         title="A workflow you can track, step by step"

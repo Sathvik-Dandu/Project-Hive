@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Check, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,9 +26,8 @@ const plans = [
     features: [
       "Project",
       "Research Paper",
-      "Documentation",
       "Presentation",
-      "Deployment",
+      "Deployment (if needed)",
       "Viva preparation",
     ],
     cta: "Contact Us",
@@ -55,8 +53,12 @@ const plans = [
 
 export function Pricing() {
   return (
-    <section className="relative bg-surface-2/40 py-20 lg:py-28">
+    <section
+      id="pricing"
+      className="relative bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span id="research-papers" className="sr-only" aria-hidden="true" />
         <SectionHeading
           eyebrow="Pricing"
           title="Student-friendly, transparent pricing"
@@ -105,7 +107,7 @@ export function Pricing() {
                 size="xl"
                 className="mt-8 w-full rounded-full"
               >
-                <Link to={plan.to}>{plan.cta}</Link>
+                <a href="/#contact">{plan.cta}</a>
               </Button>
             </motion.div>
           ))}

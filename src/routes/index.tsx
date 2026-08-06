@@ -15,7 +15,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 
 const title = "Project Hive";
 const description =
-  "Build. Research. Present. Succeed. Project Hive delivers end-to-end academic projects, IEEE research papers, documentation, PPTs and viva preparation for college students.";
+  "Build. Research. Present. Succeed. Project Hive delivers end-to-end academic projects, IEEE research papers, PPTs and viva preparation for college students.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
@@ -17,12 +16,12 @@ export function CtaBand() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="hero" size="xl" className="rounded-full">
-              <Link to="/quote">
+              <a href="/#contact">
                 Request a Quote <ArrowRight />
-              </Link>
+              </a>
             </Button>
             <Button asChild variant="goldOutline" size="xl" className="rounded-full">
-              <Link to="/contact">Talk to us</Link>
+              <a href="/#contact">Talk to us</a>
             </Button>
           </div>
         </div>

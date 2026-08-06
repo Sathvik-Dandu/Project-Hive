@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +15,10 @@ export function Portfolio({ limit }: { limit?: number }) {
   );
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="portfolio"
+      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <SectionHeading
         eyebrow="Portfolio"
         title="Projects we've delivered"
@@ -78,9 +80,9 @@ export function Portfolio({ limit }: { limit?: number }) {
                   ))}
                 </div>
                 <Button asChild variant="ghost" className="mt-5 px-0 text-primary hover:bg-transparent">
-                  <Link to="/quote">
+                  <a href="/#contact">
                     View Details <ArrowUpRight />
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </motion.article>

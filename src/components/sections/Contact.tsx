@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Mail, MapPin, Send } from "lucide-react";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,19 +9,30 @@ import { Textarea } from "@/components/ui/textarea";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { CONTACT } from "@/lib/site-data";
+import { submitContactForm, type ContactFormInput } from "@/lib/contact-form";
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
+  const sendContactForm = useServerFn(submitContactForm);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await sendContactForm({ data: payload as ContactFormInput });
       toast.success("Request received! We'll get back to you within a few hours.");
       form.reset();
-    }, 900);
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        error instanceof Error ? error.message : "We couldn't send your message. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const info = [
@@ -29,7 +41,10 @@ export function Contact() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="contact"
+      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <SectionHeading
         eyebrow="Contact"
         title="Tell us about your project"

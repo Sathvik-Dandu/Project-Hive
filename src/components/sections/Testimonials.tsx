@@ -11,7 +11,10 @@ import {
 
 export function Testimonials() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="testimonials"
+      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <SectionHeading
         eyebrow="Testimonials"
         title="Students who submitted with confidence"

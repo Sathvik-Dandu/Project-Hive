@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -8,7 +7,10 @@ import { SERVICES } from "@/lib/site-data";
 
 export function Services() {
   return (
-    <section className="relative bg-surface-2/40 py-20 lg:py-28">
+    <section
+      id="services"
+      className="relative bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="What we do"
@@ -43,9 +45,9 @@ export function Services() {
                 ))}
               </ul>
               <Button asChild variant="goldOutline" className="mt-7 w-full rounded-full">
-                <Link to="/quote">
+                <a href="/#contact">
                   Get started <ArrowRight />
-                </Link>
+                </a>
               </Button>
             </motion.article>
           ))}

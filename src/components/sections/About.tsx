@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
@@ -8,13 +7,16 @@ const points = [
   "Idea validation and topic selection",
   "Project development in your chosen stack",
   "Research paper writing and IEEE formatting",
-  "Documentation, PPT and deployment",
+  "PPT and deployment (if needed)",
   "Code explanation and viva preparation",
 ];
 
 export function About() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="about"
+      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <Reveal direction="left">
           <div className="relative overflow-hidden rounded-3xl border border-glass-border shadow-elevated">
@@ -38,9 +40,9 @@ export function About() {
             <span className="text-gradient-gold">where to start?</span>
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Need help with your academic project, research paper, documentation or presentation?
-            Project Hive supports students from idea validation to project development, research
-            paper writing, documentation, PPT preparation, deployment and viva preparation.
+            Need help with your academic project, research paper or presentation? Project Hive
+            supports students from idea validation to project development, research paper writing,
+            PPT preparation, deployment (if needed) and viva preparation.
           </p>
           <ul className="mt-7 space-y-3">
             {points.map((p) => (
@@ -51,9 +53,9 @@ export function About() {
             ))}
           </ul>
           <Button asChild variant="hero" size="xl" className="mt-9 rounded-full">
-            <Link to="/about">
+            <a href="/#why-us">
               Know more about us <ArrowRight />
-            </Link>
+            </a>
           </Button>
         </Reveal>
       </div>

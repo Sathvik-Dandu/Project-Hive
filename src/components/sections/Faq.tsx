@@ -10,7 +10,10 @@ import { FAQS } from "@/lib/site-data";
 
 export function Faq() {
   return (
-    <section className="relative bg-surface-2/40 py-20 lg:py-28">
+    <section
+      id="faq"
+      className="relative bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
+    >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="FAQ"

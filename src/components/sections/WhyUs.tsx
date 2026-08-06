@@ -5,7 +5,10 @@ import { WHY_US } from "@/lib/site-data";
 
 export function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-surface-2/40 py-20 lg:py-28">
+    <section
+      id="why-us"
+      className="relative overflow-hidden bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
+    >
       <div className="hex-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

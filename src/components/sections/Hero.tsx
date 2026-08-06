@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,7 +7,7 @@ import heroImage from "@/assets/hero-hive.png";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section id="home" className="relative overflow-hidden scroll-mt-24 lg:scroll-mt-28">
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{ backgroundImage: "var(--gradient-hero)" }}
@@ -56,12 +55,12 @@ export function Hero() {
             className="mt-9 flex flex-wrap gap-3"
           >
             <Button asChild variant="hero" size="xl" className="rounded-full">
-              <Link to="/quote">
+              <a href="/#contact">
                 Start Your Project <ArrowRight />
-              </Link>
+              </a>
             </Button>
             <Button asChild variant="goldOutline" size="xl" className="rounded-full">
-              <Link to="/services">Explore Services</Link>
+              <a href="/#services">Explore Services</a>
             </Button>
           </motion.div>
 

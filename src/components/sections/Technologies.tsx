@@ -4,7 +4,10 @@ import { TECHNOLOGIES } from "@/lib/site-data";
 
 export function Technologies() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section
+      id="technologies"
+      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
+    >
       <SectionHeading
         eyebrow="Tech stack"
         title="Modern technologies, industry standards"

@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Project Hive builds end-to-end academic projects, research papers, documentation and presentations for college students.",
+          "Project Hive builds end-to-end academic projects, research papers and presentations for college students.",
       },
       { name: "author", content: "Project Hive" },
       { property: "og:title", content: "Project Hive" },
