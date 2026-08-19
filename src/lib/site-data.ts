@@ -272,7 +272,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: "How long does a project take?",
-    a: "Most mini projects take 5–10 days, while major and final-year projects typically take 2–4 weeks. Urgent timelines can be accommodated after a quick scope discussion.",
+    a: "Most mini projects take 2-3 days, while major and final-year projects typically take 4-5 days. Urgent timelines can be accommodated after a quick scope discussion.",
   },
   {
     q: "Can projects be customized?",

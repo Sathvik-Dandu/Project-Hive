@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Mail, MapPin, Send } from "lucide-react";
 import { toast } from "sonner";
-import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,27 +8,42 @@ import { Textarea } from "@/components/ui/textarea";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { CONTACT } from "@/lib/site-data";
-import { submitContactForm, type ContactFormInput } from "@/lib/contact-form";
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
-  const sendContactForm = useServerFn(submitContactForm);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
+    
     setSubmitting(true);
     try {
-      await sendContactForm({ data: payload as ContactFormInput });
-      toast.success("Request received! We'll get back to you within a few hours.");
-      form.reset();
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      
+      const result = await response.json().catch(() => null);
+      
+      if (response.ok && result?.success) {
+        toast.success(result.message || "Thank you! Your project inquiry has been submitted successfully. Our team will get back to you soon.");
+        form.reset();
+      } else {
+        if (result?.error) {
+          console.error("Server API Error details:", result.error);
+        } else {
+          console.error("Server API Error:", result || response.statusText);
+        }
+        toast.error(result?.message || "Something went wrong while submitting your inquiry. Please try again.");
+      }
     } catch (error) {
-      console.error(error);
-      toast.error(
-        error instanceof Error ? error.message : "We couldn't send your message. Please try again.",
-      );
+      console.error("Network/Fetch error:", error);
+      toast.error("Something went wrong while submitting your inquiry. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -89,8 +103,8 @@ export function Contact() {
               <Input id="name" name="name" required placeholder="Your full name" />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="college">College Name</Label>
-              <Input id="college" name="college" placeholder="Your college name" />
+              <Label htmlFor="collegeName">College Name</Label>
+              <Input id="collegeName" name="collegeName" placeholder="Your college name" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="phone">
