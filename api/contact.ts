@@ -121,8 +121,8 @@ function formatHtmlEmail(details: ContactDetails): string {
   const collegeText = details.collegeName || "Not provided";
   const projectDescription = details.description || "Not provided";
 
-  const emailLink = details.email ? `<a href="mailto:${details.email}" style="color:#d4a63a; text-decoration:none;">${details.email}</a>` : "Not provided";
-  const phoneLink = details.phone ? `<a href="tel:${details.phone.replace(/\s+/g, "")}" style="color:#d4a63a; text-decoration:none;">${details.phone}</a>` : "Not provided";
+  const emailLink = details.email ? `<a href="mailto:${details.email}" style="color:#c99b3d; text-decoration:none; font-weight:600;">${details.email}</a>` : "Not provided";
+  const phoneLink = details.phone ? `<a href="tel:${details.phone.replace(/\s+/g, "")}" style="color:#c99b3d; text-decoration:none; font-weight:600;">${details.phone}</a>` : "Not provided";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -131,44 +131,44 @@ function formatHtmlEmail(details: ContactDetails): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>New Project Inquiry - Project Hive</title>
   </head>
-  <body style="margin:0; padding:0; background-color:#f3f3f1; font-family:Arial, Helvetica, sans-serif; color:#111111;">
+  <body style="margin:0; padding:0; background-color:#f3f0ea; font-family:Segoe UI, Arial, Helvetica, sans-serif; color:#171717;">
     <div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all;">
-      You have received a new project inquiry through the Project Hive website.
+      New project inquiry submitted through the Project Hive website.
     </div>
 
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f3f3f1; margin:0; padding:32px 16px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f3f0ea; margin:0; padding:36px 16px;">
       <tr>
         <td align="center">
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:650px; background-color:#ffffff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:680px; background-color:#ffffff; border:1px solid #e8dfd2; border-radius:16px; overflow:hidden;">
             <tr>
-              <td style="background-color:#111111; padding:28px 32px 20px 32px; text-align:center;">
-                <div style="font-size:11px; letter-spacing:2px; color:#d4a63a; font-weight:bold; text-transform:uppercase; margin-bottom:8px;">
-                  PROJECT HIVE
+              <td style="background:linear-gradient(135deg, #171717 0%, #1f1f1f 100%); padding:30px 32px 26px 32px; text-align:center;">
+                <div style="font-size:11px; line-height:16px; letter-spacing:3px; color:#d9b15d; font-weight:700; text-transform:uppercase; margin-bottom:10px;">
+                  Project Hive
                 </div>
-                <div style="font-size:28px; line-height:1.2; color:#ffffff; font-weight:bold; letter-spacing:0.5px;">
-                  NEW PROJECT INQUIRY
+                <div style="font-size:32px; line-height:1.2; color:#ffffff; font-weight:700; letter-spacing:0.8px;">
+                  New Project Inquiry
                 </div>
-                <div style="font-size:12px; line-height:18px; letter-spacing:1.5px; color:#d4a63a; text-transform:uppercase; margin-top:10px;">
-                  BUILD. RESEARCH. PRESENT. SUCCEED.
+                <div style="font-size:12px; line-height:20px; letter-spacing:2px; color:#d9b15d; text-transform:uppercase; margin-top:12px;">
+                  Strategy • Research • Delivery
                 </div>
               </td>
             </tr>
 
             <tr>
-              <td style="padding:28px 32px 8px 32px;">
-                <div style="font-size:15px; line-height:24px; color:#1f2937; margin:0;">
-                  You have received a new project inquiry through the Project Hive website.
+              <td style="padding:26px 32px 8px 32px;">
+                <div style="font-size:15px; line-height:26px; color:#3a3a3a; margin:0;">
+                  You have received a new project inquiry from the Project Hive website. Review the details below to assess the opportunity.
                 </div>
               </td>
             </tr>
 
             <tr>
               <td style="padding:20px 32px 0 32px;">
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#fafafa; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#faf7f2; border:1px solid #e9e0d0; border-radius:12px; overflow:hidden;">
                   <tr>
-                    <td style="padding:18px 20px 12px 20px; border-bottom:1px solid #e5e7eb;">
-                      <div style="font-size:13px; line-height:18px; letter-spacing:1.2px; color:#111111; font-weight:bold; text-transform:uppercase;">
-                        Student Details
+                    <td style="padding:18px 20px 14px 20px; border-bottom:1px solid #e9e0d0; background-color:#f7f1e6;">
+                      <div style="font-size:12px; line-height:18px; letter-spacing:1.7px; color:#171717; font-weight:700; text-transform:uppercase;">
+                        Contact Details
                       </div>
                     </td>
                   </tr>
@@ -177,22 +177,22 @@ function formatHtmlEmail(details: ContactDetails): string {
                       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                         <tr>
                           <td valign="top" width="50%" style="padding:0 12px 16px 0;">
-                            <div style="font-size:11px; line-height:16px; letter-spacing:1px; color:#6b7280; text-transform:uppercase; font-weight:bold; margin-bottom:6px;">Full Name</div>
-                            <div style="font-size:15px; line-height:22px; color:#111111; font-weight:600;">${details.name}</div>
+                            <div style="font-size:10px; line-height:16px; letter-spacing:1.5px; color:#6b6b6b; text-transform:uppercase; font-weight:700; margin-bottom:6px;">Full Name</div>
+                            <div style="font-size:16px; line-height:24px; color:#171717; font-weight:700;">${details.name}</div>
                           </td>
                           <td valign="top" width="50%" style="padding:0 0 16px 12px;">
-                            <div style="font-size:11px; line-height:16px; letter-spacing:1px; color:#6b7280; text-transform:uppercase; font-weight:bold; margin-bottom:6px;">College Name</div>
-                            <div style="font-size:15px; line-height:22px; color:#111111;">${collegeText}</div>
+                            <div style="font-size:10px; line-height:16px; letter-spacing:1.5px; color:#6b6b6b; text-transform:uppercase; font-weight:700; margin-bottom:6px;">College</div>
+                            <div style="font-size:16px; line-height:24px; color:#171717;">${collegeText}</div>
                           </td>
                         </tr>
                         <tr>
                           <td valign="top" width="50%" style="padding:0 12px 0 0;">
-                            <div style="font-size:11px; line-height:16px; letter-spacing:1px; color:#6b7280; text-transform:uppercase; font-weight:bold; margin-bottom:6px;">Phone Number</div>
-                            <div style="font-size:15px; line-height:22px; color:#111111;">${phoneLink}</div>
+                            <div style="font-size:10px; line-height:16px; letter-spacing:1.5px; color:#6b6b6b; text-transform:uppercase; font-weight:700; margin-bottom:6px;">Phone</div>
+                            <div style="font-size:15px; line-height:22px; color:#171717;">${phoneLink}</div>
                           </td>
                           <td valign="top" width="50%" style="padding:0 0 0 12px;">
-                            <div style="font-size:11px; line-height:16px; letter-spacing:1px; color:#6b7280; text-transform:uppercase; font-weight:bold; margin-bottom:6px;">Email</div>
-                            <div style="font-size:15px; line-height:22px; color:#111111;">${emailLink}</div>
+                            <div style="font-size:10px; line-height:16px; letter-spacing:1.5px; color:#6b6b6b; text-transform:uppercase; font-weight:700; margin-bottom:6px;">Email</div>
+                            <div style="font-size:15px; line-height:22px; color:#171717;">${emailLink}</div>
                           </td>
                         </tr>
                       </table>
@@ -203,22 +203,22 @@ function formatHtmlEmail(details: ContactDetails): string {
             </tr>
 
             <tr>
-              <td style="padding:22px 32px 0 32px;">
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#fafafa; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
+              <td style="padding:24px 32px 0 32px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#faf7f2; border:1px solid #e9e0d0; border-radius:12px; overflow:hidden;">
                   <tr>
-                    <td style="padding:18px 20px 12px 20px; border-bottom:1px solid #e5e7eb;">
-                      <div style="font-size:13px; line-height:18px; letter-spacing:1.2px; color:#111111; font-weight:bold; text-transform:uppercase;">
-                        Project Details
+                    <td style="padding:18px 20px 14px 20px; border-bottom:1px solid #e9e0d0; background-color:#f7f1e6;">
+                      <div style="font-size:12px; line-height:18px; letter-spacing:1.7px; color:#171717; font-weight:700; text-transform:uppercase;">
+                        Project Overview
                       </div>
                     </td>
                   </tr>
                   <tr>
                     <td style="padding:20px;">
-                      <div style="font-size:11px; line-height:16px; letter-spacing:1px; color:#6b7280; text-transform:uppercase; font-weight:bold; margin-bottom:8px;">Project Name</div>
-                      <div style="font-size:18px; line-height:26px; color:#111111; font-weight:700; margin-bottom:18px;">${details.projectName}</div>
+                      <div style="font-size:10px; line-height:16px; letter-spacing:1.5px; color:#6b6b6b; text-transform:uppercase; font-weight:700; margin-bottom:8px;">Project Name</div>
+                      <div style="font-size:22px; line-height:30px; color:#171717; font-weight:700; margin-bottom:20px;">${details.projectName}</div>
 
-                      <div style="font-size:11px; line-height:16px; letter-spacing:1px; color:#6b7280; text-transform:uppercase; font-weight:bold; margin-bottom:8px;">Description / Abstract</div>
-                      <div style="font-size:15px; line-height:24px; color:#1f2937; background-color:#ffffff; border:1px solid #e5e7eb; border-radius:8px; padding:16px; white-space:pre-wrap;">${projectDescription}</div>
+                      <div style="font-size:10px; line-height:16px; letter-spacing:1.5px; color:#6b6b6b; text-transform:uppercase; font-weight:700; margin-bottom:8px;">Description / Abstract</div>
+                      <div style="font-size:15px; line-height:26px; color:#2e2e2e; background-color:#ffffff; border:1px solid #e8dfd2; border-radius:10px; padding:18px; white-space:pre-wrap;">${projectDescription}</div>
                     </td>
                   </tr>
                 </table>
@@ -226,12 +226,12 @@ function formatHtmlEmail(details: ContactDetails): string {
             </tr>
 
             <tr>
-              <td style="padding:26px 32px 28px 32px;">
+              <td style="padding:24px 32px 30px 32px;">
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                   <tr>
-                    <td align="center" style="padding-top:8px; border-top:1px solid #e5e7eb;">
-                      <div style="font-size:12px; line-height:20px; color:#6b7280; margin-top:12px;">
-                        This inquiry was submitted via the Project Hive website.
+                    <td align="center" style="padding-top:16px; border-top:1px solid #e9e0d0;">
+                      <div style="font-size:12px; line-height:20px; color:#666666; margin-top:10px;">
+                        Submitted via the Project Hive website.
                       </div>
                     </td>
                   </tr>
@@ -240,15 +240,12 @@ function formatHtmlEmail(details: ContactDetails): string {
             </tr>
 
             <tr>
-              <td style="background-color:#111111; padding:22px 32px; text-align:center;">
-                <div style="font-size:18px; line-height:24px; color:#d4a63a; font-weight:bold; letter-spacing:0.7px; margin-bottom:6px;">
-                  PROJECT HIVE
+              <td style="background:linear-gradient(135deg, #111111 0%, #1d1d1d 100%); padding:22px 32px; text-align:center;">
+                <div style="font-size:15px; line-height:18px; letter-spacing:2px; color:#d9b15d; font-weight:700; text-transform:uppercase; margin-bottom:6px;">
+                  Project Hive
                 </div>
-                <div style="font-size:13px; line-height:20px; color:#f5f5f5; margin-bottom:6px;">
+                <div style="font-size:12px; line-height:20px; color:#eceae5;">
                   Your Project. Our Expertise.
-                </div>
-                <div style="font-size:12px; line-height:18px; color:#d4a63a; letter-spacing:0.8px; text-transform:uppercase;">
-                  Build. Research. Present. Succeed.
                 </div>
               </td>
             </tr>
