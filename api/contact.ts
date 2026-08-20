@@ -19,6 +19,7 @@ type ContactDetails = {
 };
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
+const SUCCESS_MESSAGE = "Your project inquiry has been submitted successfully.";
 const FAILURE_MESSAGE = "Unable to send your inquiry. Please try again.";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
@@ -172,7 +173,7 @@ export default async function handler(
       return;
     }
 
-    sendJson(response, 200, { success: true });
+    sendJson(response, 200, { success: true, message: SUCCESS_MESSAGE });
   } catch (error) {
     console.error("Contact API request failed.", error);
     sendJson(response, 500, { success: false, message: FAILURE_MESSAGE });
