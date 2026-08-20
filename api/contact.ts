@@ -1,107 +1,180 @@
-export const config = {
-  runtime: "edge",
+import type { IncomingMessage, ServerResponse } from "node:http";
+
+type ContactPayload = {
+  name?: unknown;
+  collegeName?: unknown;
+  phone?: unknown;
+  email?: unknown;
+  projectName?: unknown;
+  description?: unknown;
 };
 
-export default async function handler(request: Request) {
+type ContactDetails = {
+  name: string;
+  collegeName: string;
+  phone: string;
+  email: string;
+  projectName: string;
+  description: string;
+};
+
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
+const FAILURE_MESSAGE = "Unable to send your inquiry. Please try again.";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+
+function sendJson(response: ServerResponse, status: number, body: object) {
+  response.writeHead(status, JSON_HEADERS);
+  response.end(JSON.stringify(body));
+}
+
+function asTrimmedString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function validatePayload(payload: ContactPayload): ContactDetails | null {
+  const details = {
+    name: asTrimmedString(payload.name),
+    collegeName: asTrimmedString(payload.collegeName),
+    phone: asTrimmedString(payload.phone),
+    email: asTrimmedString(payload.email),
+    projectName: asTrimmedString(payload.projectName),
+    description: asTrimmedString(payload.description),
+  };
+
+  if (!details.name || !details.phone || !details.projectName || !details.description) {
+    return null;
+  }
+
+  return details;
+}
+
+function isValidEmail(email: string): boolean {
+  return /^\S+@\S+\.\S+$/.test(email);
+}
+
+async function readJsonBody(
+  request: IncomingMessage & { body?: unknown },
+): Promise<ContactPayload> {
+  if (request.body && typeof request.body === "object") {
+    return request.body as ContactPayload;
+  }
+
+  const chunks: Buffer[] = [];
+  let size = 0;
+
+  for await (const chunk of request) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    size += buffer.length;
+
+    if (size > 100_000) {
+      throw new Error("Request body too large");
+    }
+
+    chunks.push(buffer);
+  }
+
+  return JSON.parse(Buffer.concat(chunks).toString("utf8")) as ContactPayload;
+}
+
+function formatEmail(details: ContactDetails): string {
+  return `NEW PROJECT INQUIRY
+
+Project Hive Website
+
+--------------------------------
+
+STUDENT DETAILS
+
+Full Name:
+${details.name}
+
+College Name:
+${details.collegeName || "Not provided"}
+
+Phone Number:
+${details.phone}
+
+Email:
+${details.email || "Not provided"}
+
+--------------------------------
+
+PROJECT DETAILS
+
+Project Name:
+${details.projectName}
+
+Description / Abstract:
+
+${details.description}
+
+--------------------------------
+
+Submitted through:
+Project Hive Website`;
+}
+
+export default async function handler(
+  request: IncomingMessage & { body?: unknown },
+  response: ServerResponse,
+) {
   if (request.method !== "POST") {
-    return new Response(JSON.stringify({ success: false, message: "Method Not Allowed" }), {
-      status: 405,
-      headers: { "Content-Type": "application/json" },
-    });
+    response.setHeader("Allow", "POST");
+    sendJson(response, 405, { success: false, message: "Method Not Allowed" });
+    return;
   }
 
   try {
-    const body = await request.json().catch(() => ({}));
+    const payload = await readJsonBody(request);
+    const details = validatePayload(payload);
 
-    // Basic validation
-    const { name, collegeName, phone, email, projectName, description } = body;
-
-    if (!name || !phone || !projectName || !description) {
-      return new Response(
-        JSON.stringify({ success: false, message: "Missing required fields." }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
+    if (!details) {
+      sendJson(response, 400, { success: false, message: "Missing required fields." });
+      return;
     }
 
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-      return new Response(
-        JSON.stringify({ success: false, message: "Invalid email format." }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
+    if (details.email && !isValidEmail(details.email)) {
+      sendJson(response, 400, { success: false, message: "Invalid email format." });
+      return;
     }
 
-    // Use process.env or process.env directly depending on the environment, Vercel edge supports process.env
-    // or we can use generic fallback for Cloudflare/Vite if needed. 
-    // Usually Vercel edge injects process.env
     const apiKey = process.env.RESEND_API_KEY;
-
     if (!apiKey) {
-      const errorMsg = "Server configuration error: RESEND_API_KEY is missing.";
-      console.error(errorMsg);
-      // In development/production, we log it, but the user requested: 
-      // "During development, log the complete non-secret error response to the browser console"
-      // We will return the error directly in the response so the frontend can log it.
-      return new Response(
-        JSON.stringify({
-          success: false,
-          message: "Unable to submit your inquiry. Please try again.",
-          error: errorMsg
-        }),
-        { status: 500, headers: { "Content-Type": "application/json" } }
-      );
+      console.error("Contact API is missing RESEND_API_KEY.");
+      sendJson(response, 500, { success: false, message: FAILURE_MESSAGE });
+      return;
     }
 
-    const emailText = `NEW PROJECT INQUIRY\n\nProject Hive Website\n\n--------------------------------\n\nSTUDENT DETAILS\n\nFull Name:\n${name}\n\nCollege Name:\n${collegeName || "Not provided"}\n\nPhone Number:\n${phone}\n\nEmail:\n${email || "Not provided"}\n\n--------------------------------\n\nPROJECT DETAILS\n\nProject Name:\n${projectName}\n\nDescription / Abstract:\n\n${description}\n\n--------------------------------\n\nSubmitted through:\nProject Hive Website`;
-
-    const payload: any = {
+    const emailPayload = {
+      // Resend's test sender is valid while no custom Project Hive domain is configured.
       from: "Project Hive <onboarding@resend.dev>",
       to: "projecthiveforus@gmail.com",
       subject: "New Project Inquiry - Project Hive",
-      text: emailText,
+      text: formatEmail(details),
+      ...(details.email ? { reply_to: details.email } : {}),
     };
 
-    if (email && email.trim() !== "") {
-      payload.reply_to = email;
-    }
-
-    const resendResponse = await fetch("https://api.resend.com/emails", {
+    const resendResponse = await fetch(RESEND_ENDPOINT, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(emailPayload),
     });
 
     if (!resendResponse.ok) {
-      const errorText = await resendResponse.text();
-      console.error("Resend API error:", errorText);
-      return new Response(
-        JSON.stringify({
-          success: false,
-          message: "Something went wrong while submitting your inquiry. Please try again.",
-          error: `Resend API Error: ${resendResponse.status} ${errorText}`
-        }),
-        { status: 500, headers: { "Content-Type": "application/json" } }
-      );
+      console.error("Resend rejected contact email.", {
+        status: resendResponse.status,
+        response: await resendResponse.text(),
+      });
+      sendJson(response, 502, { success: false, message: FAILURE_MESSAGE });
+      return;
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        message: "Your project inquiry has been submitted successfully.",
-      }),
-      { status: 200, headers: { "Content-Type": "application/json" } }
-    );
-  } catch (error: any) {
-    console.error("Contact API error:", error);
-    return new Response(
-      JSON.stringify({
-        success: false,
-        message: "Something went wrong while submitting your inquiry. Please try again.",
-        error: error.message || String(error)
-      }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    sendJson(response, 200, { success: true });
+  } catch (error) {
+    console.error("Contact API request failed.", error);
+    sendJson(response, 500, { success: false, message: FAILURE_MESSAGE });
   }
 }

@@ -14,36 +14,34 @@ export function Contact() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
+
     const form = e.currentTarget;
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
-    
+
     setSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
+      const response = await fetch("/api/contact", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
       });
-      
+
       const result = await response.json().catch(() => null);
-      
+
       if (response.ok && result?.success) {
-        toast.success(result.message || "Thank you! Your project inquiry has been submitted successfully. Our team will get back to you soon.");
+        toast.success("Request received! Our team will contact you soon. Thank you!!");
         form.reset();
       } else {
-        if (result?.error) {
-          console.error("Server API Error details:", result.error);
-        } else {
-          console.error("Server API Error:", result || response.statusText);
-        }
-        toast.error(result?.message || "Something went wrong while submitting your inquiry. Please try again.");
+        console.error("Contact API Error:", result || response.statusText);
+        toast.error(result?.message || "Unable to send your inquiry. Please try again.");
       }
     } catch (error) {
       console.error("Network/Fetch error:", error);
-      toast.error("Something went wrong while submitting your inquiry. Please try again.");
+      toast.error("Unable to send your inquiry. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -82,7 +80,10 @@ export function Contact() {
                     {label}
                   </span>
                   {href ? (
-                    <a href={href} className="block break-words text-sm font-medium hover:text-primary">
+                    <a
+                      href={href}
+                      className="block break-words text-sm font-medium hover:text-primary"
+                    >
                       {value}
                     </a>
                   ) : (
@@ -120,7 +121,12 @@ export function Contact() {
               <Label htmlFor="projectName">
                 Project Name <span className="text-destructive">*</span>
               </Label>
-              <Input id="projectName" name="projectName" required placeholder="e.g. Smart Campus Portal" />
+              <Input
+                id="projectName"
+                name="projectName"
+                required
+                placeholder="e.g. Smart Campus Portal"
+              />
             </div>
             <div className="grid gap-2 sm:col-span-2">
               <Label htmlFor="description">
