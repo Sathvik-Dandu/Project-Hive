@@ -291,9 +291,10 @@ export default async function handler(
       return;
     }
 
+    const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+
     const emailPayload = {
-      // Resend's test sender is valid while no custom Project Hive domain is configured.
-      from: "Project Hive <onboarding@resend.dev>",
+      from: `Project Hive <${fromEmail}>`,
       to: "projecthiveforus@gmail.com",
       subject: "New Project Inquiry - Project Hive",
       text: formatPlainTextEmail(details),
