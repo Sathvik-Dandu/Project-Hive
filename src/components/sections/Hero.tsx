@@ -1,102 +1,164 @@
-import { motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Counter } from "@/components/site/Counter";
+import { Code2, FileText, Presentation, GraduationCap, type LucideIcon } from "lucide-react";
 import { STATS } from "@/lib/site-data";
-import heroImage from "@/assets/hero-hive.png";
+import { cn } from "@/lib/utils";
+
+type Cell = {
+  verb: string;
+  gives: string;
+  icon: LucideIcon;
+  left: string;
+  top: string;
+  final?: boolean;
+};
+
+// Flat-top hexes in a diamond cluster. Hex width = 40% of the stage, height = 50% of it.
+const CELLS: Cell[] = [
+  { verb: "Build", gives: "Working code you can explain", icon: Code2, left: "0%", top: "25%" },
+  { verb: "Research", gives: "An IEEE-format paper", icon: FileText, left: "30%", top: "0%" },
+  { verb: "Present", gives: "Slides and a live demo", icon: Presentation, left: "30%", top: "50%" },
+  {
+    verb: "Succeed",
+    gives: "Viva-ready, on time",
+    icon: GraduationCap,
+    left: "60%",
+    top: "25%",
+    final: true,
+  },
+];
+
+// Hex centres in a 100 x 69.28 viewBox (stage aspect = 2H : 2.5W).
+const PATH = "M20 34.64 L50 17.32 L50 51.96 L80 34.64";
+
+const HEX = "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)";
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden scroll-mt-24 lg:scroll-mt-28">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{ backgroundImage: "var(--gradient-hero)" }}
-        aria-hidden="true"
-      />
-      <div className="hex-grid pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
+    <section
+      id="home"
+      className="relative overflow-hidden bg-honey pt-28 scroll-mt-24 sm:pt-32 lg:pt-36"
+    >
+      <div className="hex-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:pb-28 lg:pt-20">
-        <div>
-          <motion.span
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Your project. Our expertise.
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08 }}
-            className="mt-6 text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl xl:text-7xl"
-          >
-            BUILD. RESEARCH.
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-16 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pb-24">
+        <div className="lg:col-span-7">
+          <h1 className="font-display text-[clamp(3rem,8.2vw,6.4rem)] font-bold leading-[0.95] tracking-[-0.045em] text-ink">
+            Build.
             <br />
-            <span className="text-gradient-gold">PRESENT. SUCCEED.</span>
-          </motion.h1>
+            Research.
+            <br />
+            Present.
+            <br />
+            Succeed.
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.16 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-          >
-            Project Hive provides end-to-end academic project development and research support —
-            from your first idea to your final presentation.
-          </motion.p>
+          <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink/80 sm:text-xl">
+            Project Hive takes your academic project from first idea to final viva: working code,
+            a paper in IEEE format, a presentation, and the confidence to explain every line of it.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24 }}
-            className="mt-9 flex flex-wrap gap-3"
-          >
-            <Button asChild variant="hero" size="xl" className="rounded-full">
-              <a href="/#contact">
-                Start Your Project <ArrowRight />
-              </a>
-            </Button>
-            <Button asChild variant="goldOutline" size="xl" className="rounded-full">
-              <a href="/#services">Explore Services</a>
-            </Button>
-          </motion.div>
-
-          <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {STATS.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.35 + i * 0.08 }}
-                className="card-premium px-4 py-5 text-center hover:-translate-y-1 hover:shadow-gold"
-              >
-                <p className="font-display text-2xl font-extrabold text-primary sm:text-3xl">
-                  <Counter to={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="mt-1 text-xs font-medium text-muted-foreground">{stat.label}</p>
-              </motion.div>
-            ))}
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a
+              href="/#contact"
+              className="press inline-flex h-14 items-center rounded-full border-2 border-ink bg-ink px-8 text-base font-semibold text-white [box-shadow:0_4px_0_0_var(--honey-deep)] hover:[box-shadow:0_6px_0_0_var(--honey-deep)]"
+            >
+              Start your project
+            </a>
+            <a
+              href="/#portfolio"
+              className="inline-flex h-14 items-center rounded-full border-2 border-ink px-8 text-base font-semibold text-ink transition-colors hover:bg-white/50"
+            >
+              See projects we&apos;ve built
+            </a>
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.15 }}
-          className="relative mx-auto w-full max-w-xl"
-        >
-          <div className="absolute inset-6 -z-10 rounded-full bg-primary/20 blur-3xl" aria-hidden="true" />
-          <img
-            src={heroImage}
-            alt="Illustration of a glowing honeycomb with a laptop, research papers, analytics dashboard and a golden bee"
-            width={1200}
-            height={1200}
-            className="animate-float w-full drop-shadow-2xl"
-          />
-        </motion.div>
+        {/* The journey: four cells light up in order, ending on "Succeed". */}
+        <div className="lg:col-span-5">
+          <div
+            className="@container relative mx-auto w-full max-w-[560px]"
+            style={{ aspectRatio: "100 / 69.28" }}
+            role="list"
+            aria-label="What you get at each stage"
+          >
+            <svg
+              viewBox="0 0 100 69.28"
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+              aria-hidden="true"
+            >
+              <path
+                d={PATH}
+                fill="none"
+                stroke="var(--ink)"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+                strokeDasharray="0.1 2.2"
+                className="hive-path"
+              />
+            </svg>
+
+            {CELLS.map((cell, i) => {
+              const Icon = cell.icon;
+              return (
+                <div
+                  key={cell.verb}
+                  role="listitem"
+                  className="hive-cell absolute"
+                  style={{
+                    left: cell.left,
+                    top: cell.top,
+                    width: "40%",
+                    height: "50%",
+                    animationDelay: `${0.25 + i * 0.4}s`,
+                  }}
+                >
+                  <div className="h-full w-full scale-[0.93] bg-ink p-[1.1cqw]" style={{ clipPath: HEX }}>
+                    <div
+                      className={cn(
+                        "flex h-full w-full flex-col items-center justify-center px-[18%] text-center",
+                        cell.final ? "bg-ink text-white" : "bg-white text-ink",
+                      )}
+                      style={{ clipPath: HEX }}
+                    >
+                      <Icon
+                        className={cn("h-[6.5cqw] w-[6.5cqw]", cell.final && "text-honey")}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="mt-[1.6cqw] font-display text-[4.3cqw] font-bold leading-none tracking-tight">
+                        {cell.verb}
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-[1.2cqw] hidden text-[2.6cqw] leading-snug @sm:block",
+                          cell.final ? "text-white/75" : "text-ink/70",
+                        )}
+                      >
+                        {cell.gives}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="relative border-t-2 border-ink bg-ink text-white">
+        <dl className="mx-auto grid max-w-[1200px] grid-cols-2 gap-y-6 px-5 py-7 sm:px-8 md:grid-cols-4">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="flex items-baseline gap-3">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-display text-3xl font-bold text-honey sm:text-4xl">
+                {stat.value}
+                {stat.suffix}
+              </dd>
+              <dd className="text-sm leading-tight text-white/75" aria-hidden="true">
+                {stat.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

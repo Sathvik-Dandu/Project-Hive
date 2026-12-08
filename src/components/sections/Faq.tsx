@@ -1,4 +1,3 @@
-import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import {
   Accordion,
@@ -6,32 +5,37 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FAQS } from "@/lib/site-data";
+import { CONTACT, FAQS } from "@/lib/site-data";
 
 export function Faq() {
   return (
-    <section
-      id="faq"
-      className="relative bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
-    >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Questions students ask us"
-          subtitle="Still unsure about something? Message us and we'll answer within a few hours."
-        />
-        <Reveal className="mt-12">
-          <Accordion type="single" collapsible className="space-y-3">
-            {FAQS.map((faq, i) => (
-              <AccordionItem
-                key={faq.q}
-                value={`item-${i}`}
-                className="card-premium border px-5 data-[state=open]:border-primary/40"
+    <section id="faq" className="scroll-mt-24 bg-white py-24 lg:py-32">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+              Questions students ask us
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-ink/70">
+              Something else on your mind?{" "}
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="font-semibold text-ink underline decoration-honey-deep decoration-[3px] underline-offset-4"
               >
-                <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">
+                Email us
+              </a>{" "}
+              and we&apos;ll reply within a few hours.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal className="lg:col-span-8">
+          <Accordion type="single" collapsible className="border-t-2 border-ink">
+            {FAQS.map((faq, i) => (
+              <AccordionItem key={faq.q} value={`item-${i}`} className="border-b-2 border-ink">
+                <AccordionTrigger className="py-6 text-left font-display text-lg font-semibold text-ink hover:no-underline [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-ink">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                <AccordionContent className="max-w-[40rem] pb-6 text-base leading-relaxed text-ink/75">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>

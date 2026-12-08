@@ -1,108 +1,66 @@
-import { Link } from "@tanstack/react-router";
-import { Instagram, Linkedin, Mail, MessageCircle, Github } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Logo } from "./Logo";
 import { CONTACT } from "@/lib/site-data";
 
-const quickLinks = [
-  { label: "Services", to: "/services" },
-  { label: "Projects", to: "/portfolio" },
-  { label: "Research Papers", to: "/research-papers" },
-  { label: "Pricing", to: "/pricing" },
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/contact" },
-] as const;
-
-const resources = [
-  { label: "Blog", to: "/blog" },
-  { label: "FAQ", to: "/faq" },
-  { label: "Request a Quote", to: "/quote" },
-] as const;
+const columns = [
+  {
+    title: "Services",
+    links: [
+      { label: "Project development", href: "/#services" },
+      { label: "Research papers", href: "/#pricing" },
+      { label: "Complete package", href: "/#pricing" },
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
+      { label: "How it works", href: "/#workflow" },
+      { label: "Projects", href: "/#portfolio" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Request a quote", href: "/#contact" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-glass-border bg-surface-2/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div className="space-y-4">
-          <Logo />
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-            End-to-end academic project development and research support — from your first idea to
-            your final presentation.
+    <footer className="on-ink bg-ink text-white">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-12">
+        <div className="md:col-span-6">
+          <Logo tone="light" />
+          <p className="mt-5 max-w-[26rem] text-base leading-relaxed text-white/70">
+            Academic projects, research papers and presentations for college students, from your
+            first idea to your final viva.
           </p>
-          <div className="flex gap-2">
-            {[
-              { icon: Mail, href: `mailto:${CONTACT.email}`, label: "Email" },
-              { icon: Linkedin, href: CONTACT.link, label: "LinkedIn" },
-              { icon: Github, href: CONTACT.link, label: "GitHub" },
-            ].map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="grid h-9 w-9 place-items-center rounded-full border border-glass-border text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
+          <a
+            href={`mailto:${CONTACT.email}`}
+            className="mt-6 inline-flex items-center gap-2 break-all font-semibold text-honey underline decoration-honey/40 decoration-2 underline-offset-4 hover:decoration-honey"
+          >
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {CONTACT.email}
+          </a>
         </div>
 
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-primary">
-            Quick Links
-          </h3>
-          <ul className="mt-4 space-y-2.5">
-            {quickLinks.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-primary">
-            Resources
-          </h3>
-          <ul className="mt-4 space-y-2.5">
-            {resources.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-primary">
-            Get in touch
-          </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-            <li>
-              <a href={`mailto:${CONTACT.email}`} className="break-all hover:text-primary">
-                {CONTACT.email}
-              </a>
-            </li>
-            <li>{CONTACT.location}</li>
-          </ul>
-        </div>
+        {columns.map((col) => (
+          <nav key={col.title} className="md:col-span-3" aria-label={col.title}>
+            <h3 className="font-display text-sm font-semibold text-white">{col.title}</h3>
+            <ul className="mt-4 space-y-3">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="text-white/70 transition-colors hover:text-honey">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
 
-      <div className="border-t border-glass-border">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
-          <p>© 2026 Project Hive. All Rights Reserved.</p>
-          <p className="font-medium tracking-wide">
-            PROJECTS · RESEARCH PAPERS · COMPLETE GUIDANCE
-          </p>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-2 px-5 py-6 text-sm text-white/55 sm:flex-row sm:px-8">
+          <p>© {new Date().getFullYear()} Project Hive</p>
+          <p>{CONTACT.location}</p>
         </div>
       </div>
     </footer>

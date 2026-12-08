@@ -1,117 +1,113 @@
-import { motion } from "motion/react";
-import { Check, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Reveal } from "@/components/site/Reveal";
+import { cn } from "@/lib/utils";
 
 const plans = [
   {
-    name: "Academic Projects",
-    price: "₹3000",
-    note: "Starting from* — based on requirements, prices go up.",
+    name: "Academic project",
+    from: true,
+    price: "₹3,000",
+    note: "Price grows with scope and stack.",
     features: [
-      "Mini, major & final-year projects",
+      "Mini, major or final-year project",
       "Your choice of technology stack",
-      "Complete source code",
-      "Setup & installation support",
-      "Code explanation session",
+      "Complete, commented source code",
+      "Setup and installation support",
+      "A code walkthrough session",
     ],
-    cta: "Get Quote",
-    to: "/quote" as const,
+    cta: "Get a quote",
     featured: false,
   },
   {
-    name: "Complete Package",
+    name: "Complete package",
+    from: false,
     price: "Custom",
-    note: "Everything bundled at the best value.",
+    note: "Everything bundled, at the best value.",
     features: [
-      "Project",
-      "Research Paper",
-      "Presentation",
-      "Deployment (if needed)",
-      "Viva preparation",
+      "The project",
+      "Research paper in IEEE format",
+      "Presentation and demo prep",
+      "Deployment, if you need it",
+      "Mock viva sessions",
     ],
-    cta: "Contact Us",
-    to: "/contact" as const,
+    cta: "Plan my package",
     featured: true,
   },
   {
-    name: "Research Papers",
-    price: "₹1750",
-    note: "Starting from* — quality. originality. excellence.",
+    name: "Research paper",
+    from: true,
+    price: "₹1,750",
+    note: "Original writing, properly cited.",
     features: [
       "IEEE-style formatting",
       "Literature review",
-      "Citation & reference support",
+      "Citations and references",
       "Plagiarism-aware writing",
       "Journal submission guidance",
     ],
-    cta: "Know More",
-    to: "/research-papers" as const,
+    cta: "Get a quote",
     featured: false,
   },
 ];
 
 export function Pricing() {
   return (
-    <section
-      id="pricing"
-      className="relative bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <span id="research-papers" className="sr-only" aria-hidden="true" />
+    <section id="pricing" className="scroll-mt-24 bg-daylight py-24 lg:py-32">
+      <span id="research-papers" className="sr-only" aria-hidden="true" />
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Pricing"
-          title="Student-friendly, transparent pricing"
-          subtitle="Final pricing depends on scope, technology and timeline — you always get a clear quote before we start."
+          title="Student-friendly prices, quoted up front"
+          subtitle="You get a clear quote and timeline before any work starts. No surprises at submission time."
         />
 
-        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
-          {plans.map((plan, i) => (
-            <motion.div
-              key={plan.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: i * 0.1 }}
-              whileHover={{ y: -8 }}
-              className={`card-premium relative flex flex-col p-8 ${
-                plan.featured
-                  ? "border-primary/50 shadow-gold lg:scale-[1.03]"
-                  : "hover:border-primary/40 hover:shadow-gold"
-              }`}
-            >
-              {plan.featured && (
-                <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-gradient-gold px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-foreground">
-                  <Star className="h-3 w-3" /> Most popular
-                </span>
-              )}
-              <h3 className="text-lg font-bold uppercase tracking-wide">{plan.name}</h3>
-              <p className="mt-4 font-display text-4xl font-extrabold text-primary">
-                {plan.price}
-                {plan.price !== "Custom" && (
-                  <span className="align-super text-base">*</span>
+        <Reveal className="mt-14">
+          <ul className="grid items-stretch gap-6 lg:grid-cols-3">
+            {plans.map((plan) => (
+              <li
+                key={plan.name}
+                className={cn(
+                  "flex flex-col rounded-[var(--radius-xl)] border-2 border-ink p-8",
+                  plan.featured
+                    ? "bg-honey [box-shadow:8px_8px_0_0_var(--ink)] lg:-translate-y-3"
+                    : "bg-white",
                 )}
-              </p>
-              <p className="mt-2 text-xs text-muted-foreground">{plan.note}</p>
-              <ul className="mt-6 flex-1 space-y-2.5">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                asChild
-                variant={plan.featured ? "hero" : "goldOutline"}
-                size="xl"
-                className="mt-8 w-full rounded-full"
               >
-                <a href="/#contact">{plan.cta}</a>
-              </Button>
-            </motion.div>
-          ))}
-        </div>
+                <h3 className="font-display text-lg font-semibold text-ink">{plan.name}</h3>
+                <p className="mt-6 text-sm font-medium text-ink/65">
+                  {plan.from ? "Starting from" : "Priced for your project"}
+                </p>
+                <p className="font-display text-5xl font-bold tracking-tight text-ink">
+                  {plan.price}
+                </p>
+                <p className="mt-2 text-sm text-ink/65">{plan.note}</p>
+                <ul className="mt-7 flex-1 space-y-3 border-t-2 border-ink/10 pt-6">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-[0.95rem] text-ink">
+                      <Check
+                        className={cn("mt-0.5 h-4 w-4 shrink-0", plan.featured ? "text-ink" : "text-sprout")}
+                        strokeWidth={3}
+                        aria-hidden="true"
+                      />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="/#contact"
+                  className={cn(
+                    "mt-8 flex h-12 items-center justify-center rounded-full border-2 border-ink font-semibold",
+                    plan.featured
+                      ? "press bg-ink text-white [box-shadow:0_4px_0_0_var(--honey-deep)] hover:[box-shadow:0_6px_0_0_var(--honey-deep)]"
+                      : "text-ink transition-colors hover:bg-pollen",
+                  )}
+                >
+                  {plan.cta}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

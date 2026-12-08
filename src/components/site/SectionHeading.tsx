@@ -2,26 +2,41 @@ import { Reveal } from "./Reveal";
 import { cn } from "@/lib/utils";
 
 export function SectionHeading({
-  eyebrow,
   title,
   subtitle,
-  align = "center",
+  align = "left",
+  tone = "ink",
+  className,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: "center" | "left";
+  tone?: "ink" | "light";
+  className?: string;
 }) {
   return (
-    <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
-      {eyebrow && (
-        <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-          {eyebrow}
-        </span>
-      )}
-      <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">{title}</h2>
+    <Reveal
+      className={cn("max-w-[44rem]", align === "center" && "mx-auto text-center", className)}
+    >
+      <h2
+        className={cn(
+          "font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.035em]",
+          tone === "light" ? "text-white" : "text-ink",
+        )}
+      >
+        {title}
+      </h2>
       {subtitle && (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{subtitle}</p>
+        <p
+          className={cn(
+            "mt-5 max-w-[38rem] text-lg leading-relaxed",
+            align === "center" && "mx-auto",
+            tone === "light" ? "text-white/75" : "text-ink/70",
+          )}
+        >
+          {subtitle}
+        </p>
       )}
     </Reveal>
   );

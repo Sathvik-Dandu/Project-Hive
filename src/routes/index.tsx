@@ -11,7 +11,6 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { FutureFeatures } from "@/components/sections/FutureFeatures";
-import { CtaBand } from "@/components/sections/CtaBand";
 
 const title = "Project Hive";
 const description =
@@ -34,17 +33,16 @@ function Index() {
     <>
       <Hero />
       <About />
+      <Workflow />
       <Services />
+      <Portfolio limit={6} />
       <Technologies />
       <WhyUs />
-      <Workflow />
-      <Portfolio limit={6} />
       <Pricing />
       <Testimonials />
       <FutureFeatures />
       <Faq />
       <Contact />
-      <CtaBand />
     </>
   );
 }
