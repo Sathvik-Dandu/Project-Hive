@@ -1,55 +1,52 @@
-import { ArrowRight, Check } from "lucide-react";
-import { motion } from "motion/react";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Reveal } from "@/components/site/Reveal";
 import { Icon } from "@/components/site/Icon";
 import { SERVICES } from "@/lib/site-data";
 
+const HEX = "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)";
+const FILLS = ["var(--honey)", "var(--sky)", "var(--pollen)"];
+
 export function Services() {
   return (
-    <section
-      id="services"
-      className="relative bg-surface-2/40 py-20 scroll-mt-24 lg:py-28 lg:scroll-mt-28"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="services" className="scroll-mt-24 bg-daylight py-24 lg:py-32">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="What we do"
-          title="One place. Complete project support."
-          subtitle="Three focused services that cover everything between your first idea and your final viva."
+          title="Everything your project needs, in one place"
+          subtitle="Take one service or all three. Most students bundle the project and paper together."
         />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 border-t-2 border-ink">
           {SERVICES.map((service, i) => (
-            <motion.article
-              key={service.slug}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: i * 0.12 }}
-              whileHover={{ y: -8 }}
-              className="card-premium group flex flex-col p-7 hover:border-primary/40 hover:shadow-gold"
-            >
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-gold text-primary-foreground shadow-gold">
-                <Icon name={service.icon} className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-xl font-bold">{service.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {service.description}
-              </p>
-              <ul className="mt-6 grid flex-1 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                {service.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Check className="h-4 w-4 shrink-0 text-primary" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild variant="goldOutline" className="mt-7 w-full rounded-full">
-                <a href="/#contact">
-                  Get started <ArrowRight />
-                </a>
-              </Button>
-            </motion.article>
+            <Reveal key={service.slug}>
+              <article className="grid gap-6 border-b-2 border-ink py-10 lg:grid-cols-12 lg:gap-10 lg:py-12">
+                <div className="flex items-start gap-5 lg:col-span-5">
+                  <span
+                    className="grid h-16 w-[74px] shrink-0 place-items-center text-ink"
+                    style={{ clipPath: HEX, background: FILLS[i] }}
+                  >
+                    <Icon name={service.icon} className="h-7 w-7" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-ink">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 max-w-[26rem] text-base leading-relaxed text-ink/70">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+                <ul className="flex flex-wrap content-start gap-2 lg:col-span-7">
+                  {service.features.map((f) => (
+                    <li
+                      key={f}
+                      className="rounded-full border-[1.5px] border-ink/20 bg-white px-4 py-2 text-[0.92rem] font-medium text-ink"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

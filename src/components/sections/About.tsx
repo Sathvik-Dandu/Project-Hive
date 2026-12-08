@@ -1,62 +1,61 @@
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import aboutImage from "@/assets/about-students.jpg";
 
 const points = [
-  "Idea validation and topic selection",
-  "Project development in your chosen stack",
-  "Research paper writing and IEEE formatting",
-  "PPT and deployment (if needed)",
-  "Code explanation and viva preparation",
+  "Pick a topic that fits your branch and your guide",
+  "Build it in a stack you can actually defend",
+  "Write the paper in IEEE format alongside the code",
+  "Walk into the viva knowing every line",
 ];
+
+const HEX = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="mx-auto max-w-7xl px-4 py-20 scroll-mt-24 sm:px-6 lg:px-8 lg:py-28 lg:scroll-mt-28"
-    >
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        <Reveal direction="left">
-          <div className="relative overflow-hidden rounded-3xl border border-glass-border shadow-elevated">
-            <img
-              src={aboutImage}
-              alt="College students collaborating on a project around a laptop"
-              width={1024}
-              height={768}
-              loading="lazy"
-              className="w-full object-cover transition-transform duration-700 hover:scale-105"
+    <section id="about" className="scroll-mt-24 bg-daylight py-24 lg:py-32">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="order-2 lg:order-1 lg:col-span-5">
+          <div className="relative mx-auto aspect-[0.866] w-full max-w-[420px]">
+            <div
+              className="absolute inset-0 translate-x-4 translate-y-4 bg-honey"
+              style={{ clipPath: HEX }}
+              aria-hidden="true"
             />
+            <div className="absolute inset-0 bg-ink p-[6px]" style={{ clipPath: HEX }}>
+              <img
+                src={aboutImage}
+                alt="College students working through a project together around a laptop"
+                width={1024}
+                height={768}
+                loading="lazy"
+                className="h-full w-full object-cover"
+                style={{ clipPath: HEX }}
+              />
+            </div>
           </div>
         </Reveal>
 
-        <Reveal direction="right">
-          <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            About Project Hive
-          </span>
-          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-            Have a project idea but don&apos;t know{" "}
-            <span className="text-gradient-gold">where to start?</span>
+        <Reveal className="order-1 lg:order-2 lg:col-span-7 lg:pl-8">
+          <h2 className="font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+            Got a project idea but no idea where to start?
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Need help with your academic project, research paper or presentation? Project Hive
-            supports students from idea validation to project development, research paper writing,
-            PPT preparation, deployment (if needed) and viva preparation.
+          <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-ink/75">
+            That&apos;s where most students are when they find us. Project Hive is a small team of
+            engineers and researchers who help you go from a rough idea to a finished, submitted
+            project. You stay in the loop the whole way, so it&apos;s your project when it&apos;s
+            done.
           </p>
-          <ul className="mt-7 space-y-3">
+          <ul className="mt-9 grid gap-4 sm:grid-cols-2">
             {points.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-sm sm:text-base">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                <span className="text-muted-foreground">{p}</span>
+              <li key={p} className="flex items-start gap-3 text-base leading-snug text-ink">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sprout text-white">
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                </span>
+                {p}
               </li>
             ))}
           </ul>
-          <Button asChild variant="hero" size="xl" className="mt-9 rounded-full">
-            <a href="/#why-us">
-              Know more about us <ArrowRight />
-            </a>
-          </Button>
         </Reveal>
       </div>
     </section>

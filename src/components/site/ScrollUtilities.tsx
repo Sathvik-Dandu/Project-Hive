@@ -9,7 +9,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-gold"
+      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-ink"
       aria-hidden="true"
     />
   );
@@ -33,7 +33,7 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.7 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full bg-gradient-gold text-primary-foreground shadow-gold transition-transform hover:-translate-y-1"
+          className="press fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full border-2 border-ink bg-honey text-ink"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>
